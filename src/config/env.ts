@@ -7,12 +7,13 @@ interface AppEnv {
 }
 
 function readEnv(): AppEnv {
-  const base = import.meta.env.VITE_API_BASE_URL?.trim();
+  const rawBase = (import.meta.env.VITE_API_BASE_URL?.trim() || 'http://localhost:8000/v1').replace(/\/+$/, '');
+  // Accept both ".../v1" and "..." so deployments don't 404 when the env omits /v1.
+  const base = /\/v1$/.test(rawBase) ? rawBase : `${rawBase}/v1`;
   const name = import.meta.env.VITE_APP_NAME;
 
-
   return {
-    VITE_API_BASE_URL: base || 'http://localhost:8000/v1',
+    VITE_API_BASE_URL: base,
     VITE_APP_NAME: name ?? 'SSN Admin',
     VITE_CONNECTYCUBE_APP_ID: import.meta.env.VITE_CONNECTYCUBE_APP_ID || '',
     VITE_CONNECTYCUBE_AUTH_KEY: import.meta.env.VITE_CONNECTYCUBE_AUTH_KEY || '',
