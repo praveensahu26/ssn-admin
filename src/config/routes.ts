@@ -8,6 +8,7 @@ export const ROUTES = {
   users: '/users',
   reporters: '/reporters',
   newsFeed: '/news-feed',
+  newsFeedCreate: '/news-feed/create',
   adminNews: '/admin-news',
   campaigns: '/campaigns',
   chat: '/chat',

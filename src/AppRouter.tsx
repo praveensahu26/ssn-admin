@@ -14,6 +14,7 @@ const ReporterProfileDetailsPage = lazy(() => import('@/pages/reporters/[usernam
 const ReporterPostDetailsPage = lazy(() => import('@/pages/reporters/posts/ReporterPostDetails'));
 const ReporterCampaignDetailsPage = lazy(() => import('@/pages/reporters/campaigns/ReporterCampaignDetails'));
 const NewsFeedPage = lazy(() => import('@/pages/news-feed/NewsFeedPage'));
+const CreateNewsPage = lazy(() => import('@/pages/news-feed/CreateNewsPage'));
 const NewsFeedPostDetailsPage = lazy(() => import('@/pages/news-feed/NewsFeedPostDetails'));
 const CampaignsPage = lazy(() => import('@/pages/campaigns/CampaignsPage'));
 const CampaignDetailsPage = lazy(() => import('@/pages/campaigns/CampaignDetailsPage'));
@@ -56,6 +57,7 @@ const AppRouter = () => {
             <Route path={`${ROUTES.reporters}/:username/posts/:postId`} element={<ReporterPostDetailsPage />} />
             <Route path={`${ROUTES.reporters}/:username/campaigns/:id`} element={<ReporterCampaignDetailsPage />} />
             <Route path={ROUTES.newsFeed} element={<NewsFeedPage />} />
+            <Route path={ROUTES.newsFeedCreate} element={<CreateNewsPage />} />
             <Route path={`${ROUTES.newsFeed}/:postId`} element={<NewsFeedPostDetailsPage />} />
             <Route path={ROUTES.campaigns} element={<CampaignsPage />} />
             <Route path={`${ROUTES.campaigns}/:id`} element={<CampaignDetailsPage />} />
