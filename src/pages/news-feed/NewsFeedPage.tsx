@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Loader2, Plus } from 'lucide-react';
 import MainLayout from '@/components/layout/MainLayout';
 import NewsFeedCard from '@/components/news-feed/NewsFeedCard';
+import { SubmitButton } from '@/components/ui/SubmitButton';
+import { ROUTES } from '@/config/routes';
 import { adminNewsServices, type AdminNewsPost } from '@/services/adminNewsServices';
 import { apiClient } from '@/services/apiClient';
 import { getRelativeTime } from '@/utils/relativeTime';
@@ -15,6 +17,7 @@ interface CategoryItem {
 }
 
 export function NewsFeedPage() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState<string>(() => {
     return searchParams.get('category') || 'Home';
@@ -123,6 +126,17 @@ export function NewsFeedPage() {
   return (
     <MainLayout>
       <section className="mx-auto w-full max-w-[1280px] min-w-0 overflow-hidden flex flex-col gap-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h1 className="font-poppins text-[24px] font-semibold text-[#1A1A1A]">News Feed</h1>
+            <p className="mt-1 text-sm text-text-secondary font-poppins">
+              Admin-created posts are published as public and visible to all users.
+            </p>
+          </div>
+          <SubmitButton leftIcon={<Plus className="h-4 w-4" />} onClick={() => navigate(ROUTES.newsFeedCreate)}>
+            Create News
+          </SubmitButton>
+        </div>
         
         {/* Categories Tabs Scroll Row */}
         <div className="no-scrollbar flex max-w-full gap-4 overflow-x-auto pb-2">

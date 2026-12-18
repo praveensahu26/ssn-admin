@@ -88,6 +88,17 @@ export const adminNewsServices = {
     ),
 
   /**
+   * POST /v1/admin/news
+   * multipart/form-data: media[], caption, description?, categories[], location?
+   */
+  createNews: (formData: FormData) =>
+    unwrap<{ news: AdminNewsPost }>(
+      apiClient.post('/admin/news', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+    ),
+
+  /**
    * GET /v1/admin/news/reports
    */
   listReportedNews: (params: { page?: number; limit?: number } = {}) =>

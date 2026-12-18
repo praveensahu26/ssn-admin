@@ -136,10 +136,16 @@ export function NewsFeedCard({ post, showViewBadge = false, onDelete }: NewsFeed
       }}
     >
       <div className="relative aspect-[1.45/1] overflow-hidden bg-[#E8EEF6]">
-        {post.mediaType === 'video' ? (
-          <video src={post.mediaUrl} className="h-full w-full object-cover" />
+        {post.mediaUrl ? (
+          post.mediaType === 'video' ? (
+            <video src={post.mediaUrl} className="h-full w-full object-cover" />
+          ) : (
+            <img src={post.mediaUrl} alt={post.title} className="h-full w-full object-cover" />
+          )
         ) : (
-          <img src={post.mediaUrl} alt={post.title} className="h-full w-full object-cover" />
+          <div className="flex h-full w-full items-center justify-center bg-[#F3F7FB] px-4 text-center">
+            <p className="text-xs font-medium text-text-secondary font-poppins">No media</p>
+          </div>
         )}
 
         {/* Multiple media indicator */}

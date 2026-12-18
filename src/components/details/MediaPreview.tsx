@@ -26,9 +26,9 @@ export function ViewCountBadge({ viewCount }: { viewCount: string }) {
 
 export function MediaPreview({ src, alt, viewCount, mediaType, media, topRight }: MediaPreviewProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const hasMultipleMedia = media && media.length > 1;
-  
-  const mediaItems = media && media.length > 0 ? media : [{ url: src, type: mediaType || 'image' }];
+  const mediaItems = media && media.length > 0 ? media : (src ? [{ url: src, type: mediaType || 'image' }] : []);
+  const hasMedia = mediaItems.length > 0;
+  const hasMultipleMedia = mediaItems.length > 1;
   const currentMedia = mediaItems[currentIndex] || mediaItems[0];
   const isVideo = currentMedia?.type === 'video';
 
@@ -42,10 +42,16 @@ export function MediaPreview({ src, alt, viewCount, mediaType, media, topRight }
 
   return (
     <div className="relative aspect-[1.45/1] overflow-hidden rounded-lg bg-[#E8EEF6]">
-      {isVideo ? (
-        <video key={currentMedia?.url} src={currentMedia?.url} controls className="h-full w-full object-cover" />
+      {hasMedia ? (
+        isVideo ? (
+          <video key={currentMedia?.url} src={currentMedia?.url} controls className="h-full w-full object-cover" />
+        ) : (
+          <img key={currentMedia?.url} src={currentMedia?.url} alt={alt} className="h-full w-full object-cover" />
+        )
       ) : (
-        <img key={currentMedia?.url} src={currentMedia?.url} alt={alt} className="h-full w-full object-cover" />
+        <div className="flex h-full w-full items-center justify-center bg-[#F3F7FB] px-6 text-center">
+          <p className="text-sm font-medium text-text-secondary font-poppins">No media attached</p>
+        </div>
       )}
       
       <div className="absolute left-4 top-4">
