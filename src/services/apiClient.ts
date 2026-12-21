@@ -63,7 +63,7 @@ apiClient.interceptors.response.use(
             clearAuthStorage();
             notifyAuthExpired();
           }
-        } catch (refreshError) {
+        } catch {
           // Refresh failed, clear auth and notify
           clearAuthStorage();
           notifyAuthExpired();
@@ -80,10 +80,17 @@ apiClient.interceptors.response.use(
   }
 );
 
+type ErrorResponseData = Partial<ApiResponse> & {
+  error?: { code?: string; message?: string; action?: string };
+};
+
 function getErrorMessage(error: unknown) {
   if (error instanceof AxiosError) {
-    const responseData = error.response?.data as Partial<ApiResponse> | undefined;
-    const message = responseData?.message || error.message;
+    const responseData = error.response?.data as ErrorResponseData | undefined;
+    // Success/error payloads use both shapes: flat `{ message }` and structured
+    // `{ error: { message } }` (auth/account-status failures). Read both so the admin
+    // sees the server's real reason instead of a generic axios status message.
+    const message = responseData?.message || responseData?.error?.message || error.message;
 
     const lowerMessage = message.toLowerCase();
     if (lowerMessage.includes('session expired') || lowerMessage.includes('jwt expired')) {

@@ -92,11 +92,10 @@ export const adminNewsServices = {
    * multipart/form-data: media[], caption, description?, categories[], location?
    */
   createNews: (formData: FormData) =>
-    unwrap<{ news: AdminNewsPost }>(
-      apiClient.post('/admin/news', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })
-    ),
+    // Do not set Content-Type here: axios/the browser must add the multipart boundary.
+    // apiClient also strips a manual Content-Type for FormData, but avoiding it entirely
+    // keeps this request correct in every environment/build.
+    unwrap<{ news: AdminNewsPost }>(apiClient.post('/admin/news', formData)),
 
   /**
    * GET /v1/admin/news/reports
