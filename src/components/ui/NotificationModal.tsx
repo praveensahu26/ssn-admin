@@ -53,7 +53,7 @@ const NOTIFICATION_META: Partial<
     getPath: () => ROUTES.reporters,
   },
   breaking_news: {
-    title: 'Breaking News',
+    title: 'News from Admin',
     icon: 'megaphone',
     actionLabel: 'View Post',
     buildMessage: (n) => n.data.message || 'A new news post has been published.',
