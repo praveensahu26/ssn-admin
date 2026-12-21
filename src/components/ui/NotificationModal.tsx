@@ -52,6 +52,20 @@ const NOTIFICATION_META: Partial<
     buildMessage: () => 'A new reporter has signed up and is awaiting verification.',
     getPath: () => ROUTES.reporters,
   },
+  breaking_news: {
+    title: 'Breaking News',
+    icon: 'megaphone',
+    actionLabel: 'View Post',
+    buildMessage: (n) => n.data.message || 'A new news post has been published.',
+    getPath: (n) => (n.data.newsId ? `${ROUTES.newsFeed}/${n.data.newsId}` : ROUTES.newsFeed),
+  },
+  trending_news: {
+    title: 'Trending News',
+    icon: 'megaphone',
+    actionLabel: 'View Post',
+    buildMessage: (n) => n.data.message || 'A news post is trending now.',
+    getPath: (n) => (n.data.newsId ? `${ROUTES.newsFeed}/${n.data.newsId}` : ROUTES.newsFeed),
+  },
 };
 
 const DEFAULT_META = {
